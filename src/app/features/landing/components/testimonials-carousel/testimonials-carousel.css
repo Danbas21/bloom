@@ -1,0 +1,207 @@
+.testimonials-section {
+      padding: 6rem 0;
+      background: linear-gradient(135deg, 
+        rgba(46, 248, 160, 0.05) 0%, 
+        rgba(1, 196, 231, 0.05) 100%);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 1rem;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .rating-display {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .stars {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .star {
+      font-size: 1.2rem;
+      filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.3));
+    }
+
+    .rating-text {
+      color: #2ef8a0;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .carousel-container {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease-out;
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      flex: 0 0 calc(100% / 3);
+      min-height: 300px;
+      padding: 1rem;
+    }
+
+    @media (max-width: 1024px) {
+      .testimonial-card {
+        flex: 0 0 calc(100% / 2);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .testimonial-card {
+        flex: 0 0 100%;
+      }
+    }
+
+    .testimonial-content {
+      background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.08) 0%, 
+        rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1rem;
+      padding: 2rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+    }
+
+    .testimonial-content:hover {
+      transform: translateY(-5px);
+      border-color: #c501e2;
+      box-shadow: 0 10px 40px rgba(196, 1, 226, 0.2);
+    }
+
+    .testimonial-text {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1rem;
+    }
+
+    .author-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .author-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #01c4e7;
+      margin: 0;
+    }
+
+    .author-rating {
+      display: flex;
+      gap: 0.2rem;
+    }
+
+    .author-rating .star {
+      font-size: 1rem;
+    }
+
+    .carousel-navigation {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .nav-button {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1.2rem;
+    }
+
+    .nav-button:hover:not(:disabled) {
+      background: #c501e2;
+      border-color: #c501e2;
+      transform: scale(1.1);
+    }
+
+    .nav-button:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .dots-container {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background: #f82d97;
+      transform: scale(1.2);
+    }
+
+    @media (max-width: 768px) {
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .carousel-track {
+        gap: 1rem;
+      }
+      
+      .testimonial-card {
+        padding: 0.5rem;
+      }
+      
+      .testimonial-content {
+        padding: 1.5rem;
+      }
+    }

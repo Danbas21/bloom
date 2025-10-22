@@ -1,0 +1,53 @@
+<div class="photo-carousel-container" [class.auto-scroll]="autoScrollEnabled" (mouseenter)="pauseAutoScroll()"
+    (mouseleave)="resumeAutoScroll()">
+    <!-- Mobile/Tablet: Scroll Horizontal -->
+    <div class="horizontal-scroll-container" #scrollContainer [class.paused]="isPaused()">
+        <div class="scroll-track" [style.transform]="'translateX(' + scrollPosition() + 'px)'"
+            [style.transition]="isTransitioning() ? 'transform 0.5s ease-out' : 'none'">
+            @for (photo of photoItems; track photo.id) {
+            <div class="scroll-item" [style.aspect-ratio]="photo.aspectRatio || 1" (click)="onPhotoClick(photo)">
+                <img [src]="photo.src" [alt]="photo.alt" [loading]="'lazy'" class="scroll-photo"
+                    (load)="onImageLoad($event)" (error)="onImageError($event)" />
+                <div class="photo-overlay">
+                    <div class="overlay-content">
+                        <span class="photo-caption">{{ photo.alt }}</span>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+
+    <!-- Desktop: Grid Masonry Estático -->
+    <div class="masonry-grid-container">
+        <div class="masonry-grid">
+            @for (photo of photoItems; track photo.id) {
+            <div class="masonry-item" [style.grid-row-end]="'span ' + getGridSpan(photo)" (click)="onPhotoClick(photo)">
+                <img [src]="photo.src" [alt]="photo.alt" [loading]="'lazy'" class="masonry-photo"
+                    (load)="onImageLoad($event)" (error)="onImageError($event)" />
+                <div class="photo-overlay">
+                    <div class="overlay-content">
+                        <span class="photo-caption">{{ photo.alt }}</span>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    @if (isLoading()) {
+    <div class="loading-indicator">
+        <div class="loading-spinner"></div>
+        <span>Cargando fotos...</span>
+    </div>
+    }
+
+    <!-- Navigation Dots (solo móvil) -->
+    <div class="navigation-dots">
+        @for (dot of navigationDots(); track $index) {
+        <button class="nav-dot" [class.active]="$index === currentSection()" (click)="goToSection($index)"
+            [attr.aria-label]="'Ir a sección ' + ($index + 1)"></button>
+        }
+    </div>
+</div>

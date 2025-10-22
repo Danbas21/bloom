@@ -1,0 +1,134 @@
+<div class="login-page">
+    <div class="login-container">
+
+        <!-- Logo -->
+        <div class="logo-section">
+            <h1>Bloom</h1>
+            <p>Accede a tu área personal</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="auth-tabs">
+            <button class="tab" [class.active]="activeTab() === 'login'" (click)="activeTab.set('login')">
+                Iniciar Sesión
+            </button>
+            <button class="tab" [class.active]="activeTab() === 'register'" (click)="activeTab.set('register')">
+                Registrarse
+            </button>
+        </div>
+
+        <!-- Login Form -->
+        @if (activeTab() === 'login') {
+        <form [formGroup]="loginForm" (ngSubmit)="handleLogin()" class="auth-form">
+
+            <div class="form-group">
+                <label for="login-email">Email</label>
+                <input id="login-email" type="email" formControlName="email" placeholder="tu@email.com"
+                    [class.error]="isLoginFieldInvalid('email')" />
+                @if (isLoginFieldInvalid('email')) {
+                <span class="error-message">Email válido requerido</span>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="login-password">Contraseña</label>
+                <input id="login-password" type="password" formControlName="password" placeholder="••••••••"
+                    [class.error]="isLoginFieldInvalid('password')" />
+                @if (isLoginFieldInvalid('password')) {
+                <span class="error-message">Contraseña requerida</span>
+                }
+            </div>
+
+            @if (loginError()) {
+            <div class="alert alert-error">
+                {{ loginError() }}
+            </div>
+            }
+
+            <bloom-button type="submit" variant="primary" size="lg" [loading]="authService.isLoading()"
+                [disabled]="!loginForm.valid" class="submit-button">
+                Iniciar Sesión
+            </bloom-button>
+
+            <div class="divider">
+                <span>o</span>
+            </div>
+
+            <button type="button" class="google-button" (click)="handleGoogleLogin()">
+                <img src="/assets/icons/google.svg" alt="Google" />
+                Continuar con Google
+            </button>
+
+        </form>
+        }
+
+        <!-- Register Form -->
+        @if (activeTab() === 'register') {
+        <form [formGroup]="registerForm" (ngSubmit)="handleRegister()" class="auth-form">
+
+            <div class="form-group">
+                <label for="register-name">Nombre completo</label>
+                <input id="register-name" type="text" formControlName="fullName" placeholder="Tu nombre completo"
+                    [class.error]="isRegisterFieldInvalid('fullName')" />
+                @if (isRegisterFieldInvalid('fullName')) {
+                <span class="error-message">Nombre requerido</span>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="register-email">Email</label>
+                <input id="register-email" type="email" formControlName="email" placeholder="tu@email.com"
+                    [class.error]="isRegisterFieldInvalid('email')" />
+                @if (isRegisterFieldInvalid('email')) {
+                <span class="error-message">Email válido requerido</span>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="register-phone">Teléfono</label>
+                <input id="register-phone" type="tel" formControlName="phone" placeholder="+52 55 1234 5678"
+                    [class.error]="isRegisterFieldInvalid('phone')" />
+                @if (isRegisterFieldInvalid('phone')) {
+                <span class="error-message">Teléfono requerido</span>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="register-password">Contraseña</label>
+                <input id="register-password" type="password" formControlName="password"
+                    placeholder="Mínimo 6 caracteres" [class.error]="isRegisterFieldInvalid('password')" />
+                @if (isRegisterFieldInvalid('password')) {
+                <span class="error-message">Mínimo 6 caracteres</span>
+                }
+            </div>
+
+            @if (registerError()) {
+            <div class="alert alert-error">
+                {{ registerError() }}
+            </div>
+            }
+
+            <bloom-button type="submit" variant="primary" size="lg" [loading]="authService.isLoading()"
+                [disabled]="!registerForm.valid" class="submit-button">
+                Crear Cuenta
+            </bloom-button>
+
+            <div class="divider">
+                <span>o</span>
+            </div>
+
+            <button type="button" class="google-button" (click)="handleGoogleLogin()">
+                <img src="/assets/icons/google.svg" alt="Google" />
+                Registrarse con Google
+            </button>
+
+        </form>
+        }
+
+        <!-- Back to home -->
+        <div class="back-link">
+            <a routerLink="/">← Volver al inicio</a>
+        </div>
+
+    </div>
+</div>

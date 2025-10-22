@@ -1,0 +1,251 @@
+<script>
+    // Este se dispara cuando la compra se confirma o el checkout se abre
+    fbq('track', 'InitiateCheckout', {
+        currency: 'MXN',
+        value: 799.00,
+        content_name: 'Curso Bloom Premium',
+        event_id: 'checkout_{{UUID}}'
+    });
+</script>
+
+<div class="checkout-page">
+    <!-- Hero Section -->
+    <section class="checkout-hero">
+        <h1 class="hero-title">Reserva tu lugar en Bloom</h1>
+        <p class="hero-subtitle">Taller presencial · 22-23 Noviembre 2025</p>
+    </section>
+
+    <div class="checkout-container">
+        <!-- Formulario -->
+        <div class="checkout-form-section">
+            <form [formGroup]="checkoutForm" (ngSubmit)="handleSubmit()">
+
+                <!-- Información Personal -->
+                <div class="form-section">
+                    <h2>Información Personal</h2>
+
+                    <div class="form-group">
+                        <label for="fullName">Nombre completo *</label>
+                        <input id="fullName" type="text" formControlName="fullName" placeholder="Tu nombre completo"
+                            [class.error]="isFieldInvalid('fullName')" />
+                        @if (isFieldInvalid('fullName')) {
+                        <span class="error-message">El nombre es requerido</span>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input id="email" type="email" formControlName="email" placeholder="tu@email.com"
+                            [class.error]="isFieldInvalid('email')" />
+                        @if (isFieldInvalid('email')) {
+                        <span class="error-message">Email válido requerido</span>
+                        }
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Teléfono *</label>
+                            <input id="phone" type="tel" formControlName="phone" placeholder="+52 55 1234 5678"
+                                [class.error]="isFieldInvalid('phone')" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="age">Edad (opcional)</label>
+                            <input id="age" type="number" formControlName="age" placeholder="Ej: 28" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="referralSource">¿Cómo te enteraste de Bloom?</label>
+                        <select id="referralSource" formControlName="referralSource">
+                            <option value="">Selecciona una opción</option>
+                            <option value="instagram">Instagram</option>
+                            <option value="facebook">Facebook</option>
+                            <option value="friend">Recomendación de amiga</option>
+                            <option value="google">Google</option>
+                            <option value="other">Otro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Cupón de Descuento -->
+                <div class="form-section coupon-section">
+                    <h2>¿Tienes un cupón?</h2>
+
+                    <div class="coupon-input-group">
+                        <input type="text" [(ngModel)]="couponCode" [ngModelOptions]="{standalone: true}"
+                            placeholder="Ej: DES30" [disabled]="couponApplied()" (keyup.enter)="validateCoupon()" />
+
+                        @if (!couponApplied()) {
+                        <bloom-button variant="secondary" (click)="validateCoupon()" [loading]="isValidatingCoupon()">
+                            Aplicar
+                        </bloom-button>
+                        } @else {
+                        <bloom-button variant="outline" (click)="removeCoupon()">
+                            Remover
+                        </bloom-button>
+                        }
+                    </div>
+
+                    @if (couponError()) {
+                    <p class="coupon-error">{{ couponError() }}</p>
+                    }
+
+                    @if (couponApplied()) {
+                    <div class="coupon-success">
+                        <span class="icon">✓</span>
+                        <span>Cupón aplicado: {{ discount() }}% de descuento</span>
+                    </div>
+                    }
+                </div>
+
+                <!-- Monto a Pagar -->
+                <div class="form-section payment-amount-section">
+                    <h2>Monto a pagar</h2>
+
+                    <div class="amount-options">
+                        <button type="button" class="amount-option" [class.active]="paymentType() === 'partial'"
+                            (click)="setPaymentType('partial')">
+                            <div class="amount-label">50% Ahora</div>
+                            <div class="amount-value">${{ minAmount() | number:'1.0-0' }} MXN</div>
+                            <div class="amount-description">
+                                Paga la otra mitad el día del curso
+                            </div>
+                        </button>
+
+                        <button type="button" class="amount-option recommended"
+                            [class.active]="paymentType() === 'full'" (click)="setPaymentType('full')">
+                            <div class="recommended-badge">Recomendado</div>
+                            <div class="amount-label">100% Ahora</div>
+                            <div class="amount-value">${{ finalAmount() | number:'1.0-0' }} MXN</div>
+                            <div class="amount-description">
+                                Hasta 12 meses sin intereses
+                            </div>
+                        </button>
+                    </div>
+
+                    @if (paymentType() === 'partial') {
+                    <div class="partial-payment-info">
+                        <p>
+                            <strong>Nota:</strong> Pagarás ${{ minAmount() | number:'1.0-0' }} MXN ahora
+                            y ${{ pendingAmount() | number:'1.0-0' }} MXN el día del curso (efectivo o transferencia).
+                        </p>
+                    </div>
+                    }
+                </div>
+
+                <!-- Datos de Tarjeta -->
+                <div class="form-section">
+                    <h2>Método de pago</h2>
+
+                    <div class="card-element-wrapper">
+                        <div id="card-element"></div>
+                    </div>
+
+                    @if (stripeService.cardError()) {
+                    <p class="error-message">{{ stripeService.cardError() }}</p>
+                    }
+
+                    <div class="payment-methods-logos">
+                        <img src="/assets/images/visa.svg" alt="Visa" />
+                        <img src="/assets/images/mastercard.svg" alt="Mastercard" />
+                        <img src="/assets/images/amex.svg" alt="American Express" />
+                    </div>
+                </div>
+
+                <!-- Términos -->
+                <div class="form-section">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="acceptTerms" />
+                        <span>
+                            Acepto los
+                            <a href="/terminos" target="_blank">términos y condiciones</a>
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Botón de pago -->
+                <bloom-button type="submit" variant="primary" size="lg" [loading]="paymentService.isProcessing()"
+                    [disabled]="!checkoutForm.valid || !stripeService.isStripeLoaded()" class="submit-button">
+                    @if (paymentType() === 'full') {
+                    Pagar ${{ finalAmount() | number:'1.0-0' }} MXN
+                    } @else {
+                    Pagar ${{ minAmount() | number:'1.0-0' }} MXN (50%)
+                    }
+                </bloom-button>
+
+            </form>
+        </div>
+
+        <!-- Resumen -->
+        <div class="checkout-summary">
+            <div class="summary-card">
+                <h3>Resumen de compra</h3>
+
+                <div class="summary-row">
+                    <span>Precio del curso</span>
+                    <span>${{ baseAmount() | number:'1.0-0' }} MXN</span>
+                </div>
+
+                @if (discount() > 0) {
+                <div class="summary-row discount">
+                    <span>Descuento ({{ discount() }}%)</span>
+                    <span>-${{ discountAmount() | number:'1.0-0' }} MXN</span>
+                </div>
+                }
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row total">
+                    <span>Total del curso</span>
+                    <span>${{ finalAmount() | number:'1.0-0' }} MXN</span>
+                </div>
+
+                @if (paymentType() === 'partial') {
+                <div class="summary-row highlight">
+                    <span>Pagas ahora (50%)</span>
+                    <span class="highlight-amount">${{ minAmount() | number:'1.0-0' }} MXN</span>
+                </div>
+
+                <div class="summary-row pending">
+                    <span>Pendiente</span>
+                    <span>${{ pendingAmount() | number:'1.0-0' }} MXN</span>
+                </div>
+                } @else {
+                <div class="summary-row highlight">
+                    <span>Pagas ahora</span>
+                    <span class="highlight-amount">${{ finalAmount() | number:'1.0-0' }} MXN</span>
+                </div>
+
+                <div class="msi-info">
+                    <span class="icon">💳</span>
+                    <span>Hasta 12 meses sin intereses disponibles</span>
+                </div>
+                }
+
+                <div class="summary-divider"></div>
+
+                <div class="course-details">
+                    <h4>Detalles del taller</h4>
+                    <ul>
+                        <li>📅 22-23 Noviembre 2025</li>
+                        <li>⏰ 9:00 AM - 6:00 PM</li>
+                        <li>📍 Ciudad de México</li>
+                        <li>👥 Cupo limitado</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="security-badges">
+                <div class="badge">
+                    <span class="icon">🔒</span>
+                    <span>Pago seguro con Stripe</span>
+                </div>
+                <div class="badge">
+                    <span class="icon">✓</span>
+                    <span>Garantía de satisfacción</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

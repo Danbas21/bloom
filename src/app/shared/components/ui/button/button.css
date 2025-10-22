@@ -1,0 +1,265 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+   padding: 1rem 2rem; 
+ border-radius: 50px; 
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  z-index: 1;
+  min-width: 200px; /* Ancho mínimo para mantener forma pill */
+  text-transform: uppercase; /* Texto en mayúsculas */
+  letter-spacing: 0.5px; /* Espaciado de letras */
+
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Primary button with animated gradient */
+.btn-primary {
+  background: linear-gradient(-45deg, 
+    #c501e2,  /* tu morado */
+    #f82d97,  /* tu rosa */
+    #2ef8a0,  /* tu verde */
+    #01c4e7   /* tu cian */
+  );
+  background-size: 300% 300%;
+  animation: gradient 4s ease infinite;
+  color: white;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  box-shadow: 
+    0 4px 15px rgba(196, 1, 226, 0.3),
+    0 0 20px rgba(248, 45, 151, 0.2);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(-45deg, 
+    #c501e2,
+    #f82d97, 
+    #2ef8a0,
+    #01c4e7
+  );
+  background-size: 400% 400%;
+  animation: gradient 4s ease infinite;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.btn-primary:hover:not(:disabled)::before {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 
+    0 8px 25px rgba(196, 1, 226, 0.5),
+    0 4px 15px rgba(248, 45, 151, 0.4);
+  background-size: 400% 400%;
+  animation-duration: 2s; /* */
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 
+    0 8px 25px rgba(196, 1, 226, 0.4),
+    0 0 30px rgba(248, 45, 151, 0.3),
+    0 0 40px rgba(46, 248, 160, 0.2);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Gradient animation keyframe */
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Secondary button */
+.btn-secondary {
+  background: linear-gradient(-45deg, #01c4e7, #2ef8a0);
+  color: white;
+  border: 2px solid transparent;
+  background-image: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0)),
+                    linear-gradient(-45deg, #2ef8a0, #01c4e7, #c501e2, #f82d97);
+  background-origin: border-box;
+  background-clip: content-box, border-box;
+  background-size: 400% 400%;
+  animation: gradient 6s ease infinite;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: linear-gradient(-45deg, #2ef8a0, #01c4e7, #c501e2, #f82d97);
+  background-size: 400% 400%;
+  animation: gradient-shift 3s ease infinite;
+
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Outline button */
+.btn-outline {
+  background: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(196, 1, 226, 0.5);
+  color: white;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: linear-gradient(-45deg, 
+    rgba(196, 1, 226, 0.2),
+    rgba(248, 45, 151, 0.2),
+    rgba(46, 248, 160, 0.2),
+    rgba(1, 196, 231, 0.2)
+  );
+  background-size: 400% 400%;
+  animation: gradient 4s ease infinite;
+  border-color: rgba(196, 1, 226, 0.8);
+  transform: translateY(-2px);
+}
+
+/* Ghost button */
+.btn-ghost {
+  background: transparent;
+  color: white;
+  border: 2px solid transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: linear-gradient(-45deg, 
+    rgba(196, 1, 226, 0.1),
+    rgba(248, 45, 151, 0.1),
+    rgba(46, 248, 160, 0.1),
+    rgba(1, 196, 231, 0.1)
+  );
+  background-size: 400% 400%;
+  animation: gradient 4s ease infinite;
+  transform: translateY(-2px);
+}
+
+/* Sizes */
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+}
+
+.btn-lg {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  border-radius: 1rem;
+}
+
+.btn-xl {
+  padding: 1.25rem 2.5rem;
+  font-size: 1.2rem;
+  border-radius: 1rem;
+  font-weight: 800;
+}
+
+.btn-full {
+  width: 200%;
+}
+
+/* Loading spinner */
+.loading-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Gradient overlay for extra effects */
+.gradient-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, 
+    transparent 30%, 
+    rgba(255, 255, 255, 0.1) 50%, 
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.btn:hover .gradient-overlay {
+  transform: translateX(100%);
+}
+
+/* Icon spacing */
+.ml-2 {
+  margin-left: 0.5rem;
+}
+
+/* Focus states for accessibility */
+.btn:focus {
+outline: none;
+  box-shadow: 
+    0 0 0 3px rgba(196, 1, 226, 0.4),
+    0 4px 15px rgba(196, 1, 226, 0.3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .btn-xl {
+    padding: 1rem 1rem;
+    font-size: 1.1rem;
+  }
+  
+  .btn-lg {
+    padding: 0.875rem 1.75rem;
+    font-size: 1rem;
+  }
+}
+
+/* Pulse animation for primary CTA buttons */
+.btn-primary.cta-pulse {
+  animation: gradient 4s ease infinite, pulse-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-glow {
+  from {
+    box-shadow: 
+      0 4px 15px rgba(196, 1, 226, 0.3),
+      0 0 20px rgba(248, 45, 151, 0.2);
+  }
+  to {
+    box-shadow: 
+      0 8px 25px rgba(196, 1, 226, 0.5),
+      0 0 30px rgba(248, 45, 151, 0.4),
+      0 0 40px rgba(46, 248, 160, 0.3);
+  }
+}

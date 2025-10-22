@@ -1,0 +1,112 @@
+<div class="success-page">
+    <div class="success-container">
+
+        <!-- Animación de éxito -->
+        <div class="success-animation">
+            <div class="checkmark-circle">
+                <div class="checkmark"></div>
+            </div>
+        </div>
+
+        <h1 class="success-title">¡Pago Exitoso! 🎉</h1>
+
+        @if (paymentType() === 'full') {
+        <p class="success-subtitle">
+            Tu lugar en el Taller Bloom está confirmado
+        </p>
+        } @else {
+        <p class="success-subtitle">
+            Has pagado el 50% - Tu lugar está reservado
+        </p>
+        }
+
+        <!-- Detalles del pago -->
+        <div class="payment-details-card">
+            <div class="detail-row">
+                <span class="label">Código de confirmación</span>
+                <span class="value code">{{ confirmationCode() }}</span>
+            </div>
+
+            <div class="detail-divider"></div>
+
+            <div class="detail-row">
+                <span class="label">Monto pagado</span>
+                <span class="value amount">${{ amountPaid() | number:'1.0-0' }} MXN</span>
+            </div>
+
+            @if (paymentType() === 'partial' && paymentDetails()) {
+            <div class="detail-row pending">
+                <span class="label">Saldo pendiente</span>
+                <span class="value">${{ paymentDetails()!.amount_pending | number:'1.0-0' }} MXN</span>
+            </div>
+
+            <div class="pending-info">
+                <h4>💡 Sobre el saldo pendiente:</h4>
+                <ul>
+                    <li>Puedes pagarlo el día del curso en efectivo</li>
+                    <li>O ingresar a tu área de usuario para pagar en línea</li>
+                    <li>Fecha límite: 18 de Octubre 2025</li>
+                </ul>
+            </div>
+            }
+
+            <div class="detail-divider"></div>
+
+            <div class="course-info">
+                <h3>📅 Detalles del Taller</h3>
+                <ul>
+                    <li><strong>Fechas:</strong> 18-19 Octubre 2025</li>
+                    <li><strong>Horario:</strong> 9:00 AM - 6:00 PM</li>
+                    <li><strong>Ubicación:</strong> Se enviará por email</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Email de confirmación -->
+        <div class="email-notification">
+            <span class="icon">📧</span>
+            <p>
+                Hemos enviado un email de confirmación con todos los detalles a
+                <strong>{{ paymentDetails()?.email }}</strong>
+            </p>
+        </div>
+
+        <!-- Acciones -->
+        <div class="actions">
+            @if (paymentType() === 'partial') {
+            <bloom-button variant="primary" routerLink="/user/dashboard">
+                Ir a mi área de usuario
+            </bloom-button>
+            }
+
+            <bloom-button variant="outline" routerLink="/">
+                Volver al inicio
+            </bloom-button>
+        </div>
+
+        <!-- Próximos pasos -->
+        <div class="next-steps">
+            <h3>Próximos pasos:</h3>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h4>Revisa tu email</h4>
+                    <p>Te enviamos toda la información del taller</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h4>Únete al grupo</h4>
+                    <p>Recibirás invitación al grupo de WhatsApp</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h4>Prepárate</h4>
+                    <p>Te compartiremos material previo al taller</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="image-container" [ngClass]="containerClass">
+    @if (config.cover) {
+    <img [ngSrc]="currentSrc" [alt]="config.alt" [priority]="config.priority || false"
+        [sizes]="config.sizes || '1000vw'" [ngClass]="config.cssClass" cover (error)="onImageError()"
+        (load)="onImageLoad()">
+    } @else {
+    <img [ngSrc]="currentSrc" [alt]="config.alt" [width]="config.width || 500" [height]="config.height || 200"
+        [priority]="config.priority || false" [sizes]="config.sizes" [ngClass]="config.cssClass"
+        (error)="onImageError()" (load)="onImageLoad()">
+    }
+
+    @if (isLoading && config.placeholder) {
+    <div class="image-placeholder">
+        {{ config.placeholder }}
+    </div>
+    }
+
+    @if (hasError && config.fallbackSrc) {
+    <div class="image-error">
+        <span>Error al cargar imagen</span>
+    </div>
+    }
+</div>

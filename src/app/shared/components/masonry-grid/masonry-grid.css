@@ -1,0 +1,267 @@
+.photo-carousel-container {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* ===== MOBILE/TABLET: SCROLL HORIZONTAL ===== */
+    .horizontal-scroll-container {
+      display: block;
+      overflow: hidden;
+      width: 100%;
+      height: 300px;
+      position: relative;
+    }
+
+    .scroll-track {
+      display: flex;
+      gap: 1rem;
+      height: 100%;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .scroll-item {
+      flex-shrink: 0;
+      height: 100%;
+      width: 250px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .scroll-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(196, 1, 226, 0.3);
+      z-index: 1;
+    }
+
+    .scroll-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .scroll-item:hover .scroll-photo {
+      transform: scale(1.1);
+    }
+
+    /* ===== DESKTOP: MASONRY GRID ===== */
+    .masonry-grid-container {
+      display: none;
+    }
+
+    .masonry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-auto-rows: 10px;
+      gap: 1rem;
+      width: 100%;
+    }
+
+    .masonry-item {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .masonry-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(196, 1, 226, 0.3);
+      z-index: 1;
+    }
+
+    .masonry-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .masonry-item:hover .masonry-photo {
+      transform: scale(1.05);
+    }
+
+    /* ===== OVERLAY EFFECTS ===== */
+    .photo-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, 
+        rgba(196, 1, 226, 0.3) 0%, 
+        rgba(46, 248, 160, 0.3) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scroll-item:hover .photo-overlay,
+    .masonry-item:hover .photo-overlay {
+      opacity: 1;
+    }
+
+    .overlay-content {
+      text-align: center;
+      color: white;
+      padding: 1rem;
+    }
+
+    .photo-caption {
+      font-weight: var(--font-weight-semibold);
+      font-size: 0.9rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ===== LOADING INDICATOR ===== */
+    .loading-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 300px;
+      color: var(--text-primary);
+      gap: 1rem;
+    }
+
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(196, 1, 226, 0.3);
+      border-top: 3px solid var(--accent-purple);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    /* ===== NAVIGATION DOTS ===== */
+    .navigation-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-dot.active {
+      background: var(--accent-purple);
+      transform: scale(1.2);
+    }
+
+    .nav-dot:hover {
+      background: var(--accent-pink);
+    }
+
+    /* ===== RESPONSIVE BREAKPOINTS ===== */
+    @media (min-width: 768px) and (max-width: 1199px) {
+      .horizontal-scroll-container {
+        height: 350px;
+      }
+
+      .scroll-item {
+        width: 280px;
+      }
+
+      .scroll-track {
+        gap: 1.5rem;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .horizontal-scroll-container {
+        display: none;
+      }
+
+      .masonry-grid-container {
+        display: block;
+      }
+
+      .masonry-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .navigation-dots {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .horizontal-scroll-container {
+        height: 250px;
+      }
+
+      .scroll-item {
+        width: 200px;
+      }
+
+      .scroll-track {
+        gap: 0.75rem;
+      }
+
+      .photo-caption {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .auto-scroll .scroll-track {
+      animation: autoScroll 20s linear infinite;
+    }
+
+    .auto-scroll.paused .scroll-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes autoScroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ===== ACCESSIBILITY ===== */
+    @media (prefers-reduced-motion: reduce) {
+      .auto-scroll .scroll-track {
+        animation: none;
+      }
+
+      .scroll-item,
+      .masonry-item {
+        transition: none;
+      }
+    }
+
+    .scroll-item:focus,
+    .masonry-item:focus,
+    .nav-dot:focus {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }

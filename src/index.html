@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <title>Bloom - Conecta con tu Energía Sexual y Libera tu Poder Interior</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Bloom es un movimiento de transformación para mujeres que quieren reconectar con su energía sexual, liberar su poder interior y sentirse plenas, sensuales y seguras.">
+  <meta name="keywords"
+    content="energía sexual, empoderamiento femenino, tantra, liberación, poder interior, sensualidad">
+  <meta name="author" content="Caredy - Bloom">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bloom-energia.com/">
+  <meta property="og:title" content="Bloom - Conecta con tu Energía Sexual">
+  <meta property="og:description"
+    content="Movimiento de transformación para mujeres. Reconecta con tu energía sexual y libera tu poder interior.">
+  <meta property="og:image" content="https://bloom-energia.com/assets/images/bloom-og-image.jpg">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://bloom-energia.com/">
+  <meta property="twitter:title" content="Bloom - Conecta con tu Energía Sexual">
+  <meta property="twitter:description"
+    content="Movimiento de transformación para mujeres. Reconecta con tu energía sexual y libera tu poder interior.">
+  <meta property="twitter:image" content="https://bloom-energia.com/assets/images/bloom-og-image.jpg">
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="canonical" href="https://bloom-energia.com/">
+
+  <!-- Preconnect a Google Fonts para mejorar performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Bloom",
+    "description": "Movimiento de transformación para mujeres que quieren reconectar con su energía sexual",
+    "url": "https://bloom-energia.com",
+    "founder": {
+      "@type": "Person",
+      "name": "Caredy"
+    },
+    "sameAs": [
+      "https://instagram.com/bloom",
+      "https://facebook.com/bloom"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <app-root></app-root>
+
+  <!-- Loading indicator -->
+  <div id="initial-loader" style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  ">
+    <div style="
+      width: 50px;
+      height: 50px;
+      border: 3px solid #c501e2;
+      border-top: 3px solid transparent;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    "></div>
+  </div>
+
+  <style>
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+
+  <script>
+    // Remove loader when Angular app is ready
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        const loader = document.getElementById('initial-loader');
+        if (loader) {
+          loader.style.opacity = '0';
+          loader.style.transition = 'opacity 0.5s ease-out';
+          setTimeout(() => loader.remove(), 500);
+        }
+      }, 1000);
+    });
+  </script>
+</body>
+
+</html>

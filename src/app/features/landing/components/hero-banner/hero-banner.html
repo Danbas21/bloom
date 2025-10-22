@@ -1,0 +1,91 @@
+<section class="hero-banner">
+
+    <!-- Video Background with @defer -->
+    @defer (on immediate) {
+    <div class="video-background">
+        <video class="hero-video" autoplay muted loop playsinline (loadeddata)="onVideoLoaded()" (play)="onVideoPlay()"
+            (error)="onVideoError()">
+            <source src="assets/video/banner_1080.mp4" type="video/mp4" media="(min-width: 769px)">
+            <source src="assets/video/banner_480.mp4" type="video/mp4" media="(max-width: 768px)">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+    } @loading {
+    <div class="video-skeleton">
+        <div class="skeleton-gradient"></div>
+    </div>
+
+    } @error {
+    <img ngSrc="assets/images/hero/hero-background.jpg" alt="Bloom - Energía Sexual Femenina" width="1920" height="1080"
+        priority class="hero-fallback">
+    }
+
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+        <!-- <div class="container"> -->
+        <!-- Title with computed signals -->
+        <!-- <div class="hero-text">
+                @if (heroTitle(); as title) {
+                <h1 class="hero-title">
+                    {{ title.main }}
+                    <span class="highlight-text">{{ title.highlight1 }}</span>
+                    {{ title.conjunction }}
+                    <span class="highlight-text">{{ title.highlight2 }}</span>
+                </h1>
+                }
+
+                @defer (on timer(500ms)) { -->
+        <!-- <div class="logo-container"> -->
+        <!-- <img src="assets/images/logo.svg" alt="Bloom Logo" fetchpriority="high" decoding="async"
+                        width="1000" height="150"> -->
+        <!-- </div> -->
+        <!-- } @loading {
+                <div class="logo-skeleton"></div>
+                } -->
+        <!-- </div> -->
+
+        <!-- CTA Section 777-->
+        @defer (on timer(1000ms)) {
+        @if (ctaConfig(); as cta) {
+        <div class="hero-cta">
+            <bloom-button routerLink="/checkout" variant="primary" size="xl" [fullWidth]="false"
+                (clicked)="scrollToReservation()" class="cta-main">
+                {{ cta.text }}
+            </bloom-button>
+
+
+        </div>
+        }
+        } @loading {
+        <div class="cta-skeleton"></div>
+        }
+
+        <!-- Scroll Indicator -->
+        @defer (on timer(1500ms)) {
+        <div class="scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span class="scroll-text">Scroll para descubrir</span>
+        </div>
+        }
+    </div>
+
+    <!-- </div> -->
+
+    <!-- Floating Elements with progressive loading -->
+    <!-- @defer (on idle) {
+    <div class="floating-elements">
+        @for (element of visibleElements(); track element.id) {
+        <div class="floating-element" [style.left.%]="element.x" [style.top.%]="element.y"
+            [style.animation-delay]="element.delay">
+            {{ element.icon }}
+        </div>
+        } @empty { -->
+    <!-- Fallback si no hay elementos -->
+    <!-- <div class="no-elements"></div>
+        }
+    </div> -->
+
+</section>

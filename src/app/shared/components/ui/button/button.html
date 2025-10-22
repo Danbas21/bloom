@@ -1,0 +1,14 @@
+<button [type]="type" [disabled]="disabled || loading" [class]="buttonClasses" (click)="handleClick()">
+  @if (loading) {
+  <div class="loading-spinner"></div>
+  } @if (icon && !loading) {
+  <i [class]="iconClasses"></i>
+  }
+
+  <span [class.ml-2]="icon && !loading">
+    <ng-content></ng-content>
+  </span>
+
+  <!-- Animated gradient overlay -->
+  <div class="gradient-overlay"></div>
+</button>

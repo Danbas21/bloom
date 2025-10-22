@@ -1,0 +1,266 @@
+.success-page {
+      min-height: 100vh;
+      background: var(--bg-primary);
+      padding: 100px 20px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .success-container {
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Animación */
+    .success-animation {
+      margin-bottom: 30px;
+    }
+
+    .checkmark-circle {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: scaleIn 0.5s ease-out;
+    }
+
+    @keyframes scaleIn {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1.1);
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .checkmark {
+      width: 50px;
+      height: 50px;
+      border: 4px solid var(--text-primary);
+      border-top: none;
+      border-right: none;
+      transform: rotate(-45deg);
+      animation: checkmark 0.3s 0.3s ease-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes checkmark {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .success-title {
+      font-size: clamp(2rem, 5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .success-subtitle {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 40px;
+    }
+
+    /* Payment Details Card */
+    .payment-details-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      backdrop-filter: blur(10px);
+      text-align: left;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .detail-row .label {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.95rem;
+    }
+
+    .detail-row .value {
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .detail-row .value.code {
+      font-family: 'Courier New', monospace;
+      background: rgba(197, 1, 226, 0.2);
+      padding: 5px 12px;
+      border-radius: 8px;
+      color: var(--accent-purple);
+    }
+
+    .detail-row .value.amount {
+      color: var(--accent-green);
+      font-size: 1.5rem;
+    }
+
+    .detail-row.pending .value {
+      color: var(--accent-cyan);
+    }
+
+    .detail-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.2);
+      margin: 20px 0;
+    }
+
+    .pending-info {
+      background: rgba(1, 196, 231, 0.1);
+      border-left: 4px solid var(--accent-cyan);
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    .pending-info h4 {
+      color: var(--accent-cyan);
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .pending-info ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .pending-info li {
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .pending-info li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent-cyan);
+    }
+
+    .course-info {
+      margin-top: 20px;
+    }
+
+    .course-info h3 {
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+    }
+
+    .course-info ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .course-info li {
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    /* Email notification */
+    .email-notification {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: rgba(46, 248, 160, 0.1);
+      border: 1px solid var(--accent-green);
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+
+    .email-notification .icon {
+      font-size: 2rem;
+    }
+
+    .email-notification p {
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      margin: 0;
+      text-align: left;
+    }
+
+    /* Actions */
+    .actions {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    /* Next Steps */
+    .next-steps {
+      text-align: left;
+    }
+
+    .next-steps h3 {
+      color: var(--text-primary);
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .step-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .step-number {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 15px;
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .step-card h4 {
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+      margin: 0;
+    }

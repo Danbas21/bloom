@@ -1,0 +1,146 @@
+<div class="masterclass-container">
+    <div class="masterclass-content">
+        <!-- Header -->
+        <div class="header-section">
+            <h1 class="title">🎉 Masterclass Gratuita</h1>
+            <p class="subtitle">8 y 9 de Octubre 2025</p>
+            <div class="event-info">
+                <div class="info-badge">
+                    <span class="badge-icon">📅</span>
+                    <span class="badge-text">100% Online vía Zoom</span>
+                </div>
+                <div class="info-badge">
+                    <span class="badge-icon">🎁</span>
+                    <span class="badge-text">Completamente Gratis</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario -->
+        <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" class="registration-form">
+
+            <!-- Nombre Completo -->
+            <div class="form-group">
+                <label for="fullName" class="form-label">Nombre Completo *</label>
+                <input type="text" id="fullName" formControlName="fullName" class="form-input"
+                    placeholder="Ej: María García López" />
+                @if (registrationForm.get('fullName')?.invalid && registrationForm.get('fullName')?.touched) {
+                <span class="error-message">El nombre completo es requerido</span>
+                }
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email" class="form-label">Correo Electrónico *</label>
+                <input type="email" id="email" formControlName="email" class="form-input"
+                    placeholder="tu.email@ejemplo.com" />
+                @if (registrationForm.get('email')?.invalid && registrationForm.get('email')?.touched) {
+                <span class="error-message">
+                    @if (registrationForm.get('email')?.errors?.['required']) {
+                    El email es requerido
+                    } @else if (registrationForm.get('email')?.errors?.['email']) {
+                    Ingresa un email válido
+                    }
+                </span>
+                }
+            </div>
+
+            <!-- Teléfono -->
+            <div class="form-group">
+                <label for="phone" class="form-label">Teléfono (con código de país) *</label>
+                <input type="tel" id="phone" formControlName="phone" class="form-input"
+                    placeholder="Ej: +52 55 1234 5678" />
+                @if (registrationForm.get('phone')?.invalid && registrationForm.get('phone')?.touched) {
+                <span class="error-message">El teléfono es requerido</span>
+                }
+            </div>
+
+            <!-- Edad -->
+            <div class="form-group">
+                <label for="age" class="form-label">Edad *</label>
+                <input type="number" id="age" formControlName="age" class="form-input" placeholder="Ej: 28" min="15"
+                    max="100" />
+                @if (registrationForm.get('age')?.invalid && registrationForm.get('age')?.touched) {
+                <span class="error-message">
+                    @if (registrationForm.get('age')?.errors?.['required']) {
+                    La edad es requerida
+                    } @else if (registrationForm.get('age')?.errors?.['min']) {
+                    Debes tener al menos 15 años
+                    } @else if (registrationForm.get('age')?.errors?.['max']) {
+                    Edad inválida
+                    }
+                </span>
+                }
+            </div>
+
+            <!-- Ciudad/País -->
+            <div class="form-group">
+                <label for="cityCountry" class="form-label">Ciudad y País *</label>
+                <input type="text" id="cityCountry" formControlName="cityCountry" class="form-input"
+                    placeholder="Ej: Ciudad de México, México" />
+                @if (registrationForm.get('cityCountry')?.invalid && registrationForm.get('cityCountry')?.touched) {
+                <span class="error-message">La ciudad y país son requeridos</span>
+                }
+            </div>
+
+            <!-- ¿Cómo te enteraste? -->
+            <div class="form-group">
+                <label for="howFound" class="form-label">¿Cómo te enteraste del evento? *</label>
+                <select id="howFound" formControlName="howFound" class="form-select">
+                    <option value="" disabled>Selecciona una opción</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Recomendación">Recomendación de un amigo</option>
+                    <option value="Google">Búsqueda en Google</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="Otro">Otro</option>
+                </select>
+                @if (registrationForm.get('howFound')?.invalid && registrationForm.get('howFound')?.touched) {
+                <span class="error-message">Por favor selecciona una opción</span>
+                }
+            </div>
+
+            <!-- Estados de carga/error/éxito -->
+            @if (errorMessage()) {
+            <div class="alert alert-error">
+                <span class="alert-icon">⚠️</span>
+                <span>{{ errorMessage() }}</span>
+            </div>
+            }
+
+            @if (successMessage()) {
+            <div class="alert alert-success">
+                <span class="alert-icon">✅</span>
+                <div>
+                    <p class="alert-title">¡Registro Exitoso!</p>
+                    <p class="alert-text">{{ successMessage() }}</p>
+                    <p class="alert-text">Revisa tu correo (incluyendo spam) para los enlaces de Zoom y WhatsApp.</p>
+                </div>
+            </div>
+            }
+
+            <!-- Botón Submit -->
+            <button type="submit" class="submit-button" [disabled]="isLoading() || registrationForm.invalid">
+                @if (isLoading()) {
+                <span class="spinner"></span>
+                <span>Registrando...</span>
+                } @else {
+                <span>🎯 Confirmar Registro Gratuito</span>
+                }
+            </button>
+        </form>
+
+        <!-- Footer Info -->
+        <div class="footer-info">
+            <p class="footer-text">
+                Al registrarte, recibirás un correo con:
+            </p>
+            <ul class="benefits-list">
+                <li>✨ Enlace de Zoom para unirte el 8 y 9 de octubre</li>
+                <li>💬 Invitación al grupo de WhatsApp</li>
+                <li>🎁 Acceso a material exclusivo</li>
+            </ul>
+        </div>
+    </div>
+</div>

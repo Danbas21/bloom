@@ -1,0 +1,114 @@
+<section class="testimonials-section">
+    <div class="container">
+        @defer () {
+        @if (isLoading()) {
+        <div class="testimonials-loading">
+            <div class="loading-spinner"></div>
+            <p>Cargando testimonios...</p>
+        </div>
+        } @else if (hasError()) {
+        <div class="testimonials-error">
+            <p>Error al cargar testimonios</p>
+            <button (click)="retryLoadTestimonials()" class="retry-button">
+                Reintentar
+            </button>
+        </div>
+        } @else {
+        <!-- Header Section -->
+        <div class="section-header">
+            <h2 class="section-title">Lo que nuestras participantes dicen</h2>
+
+            @if (averageRating() > 0) {
+            <div class="section-subtitle">
+                <div class="rating-display">
+                    <div class="stars">
+                        <!-- Usando pipe optimizado -->
+                        @for (star of (averageRating() | stars); track $index) {
+                        <span class="star">{{ star }}</span>
+                        }
+                    </div>
+                    <span class="rating-text">
+                        {{ averageRating() }}/5 - {{ testimonialCount() }} testimonios
+                    </span>
+                </div>
+            </div>
+            }
+        </div>
+
+        <!-- Carousel Container -->
+        <div class="carousel-container">
+            <div class="carousel-track"
+                [style.transform]="'translateX(' + (-currentIndex() * (100 / visibleCards())) + '%)'">
+
+                @for (testimonial of visibleTestimonials(); track trackByTestimonial($index, testimonial)) {
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <!-- Usando pipe para truncar texto largo -->
+                        <div class="testimonial-text">
+                            "{{ testimonial.message | truncate:200:'...' }}"
+                        </div>
+
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4 class="author-name">{{ testimonial.name }}</h4>
+
+                                @if (testimonial.rating > 0) {
+                                <div class="author-rating">
+                                    @for (star of (testimonial.rating | stars); track $index) {
+                                    <span class="star">{{ star }}</span>
+                                    }
+                                </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                } @empty {
+                <div class="empty-testimonials">
+                    <div class="empty-icon">📝</div>
+                    <h3>No hay testimonios</h3>
+                    <p>Próximamente tendremos testimonios de nuestras participantes.</p>
+                </div>
+                }
+            </div>
+
+            <!-- Navigation Controls -->
+            @if (testimonialCount() > visibleCards()) {
+            <div class="carousel-navigation">
+                <button class="nav-button prev" (click)="previousSlide()" [disabled]="currentIndex() === 0"
+                    [attr.aria-label]="'Testimonios anteriores'">
+                    ←
+                </button>
+
+                <div class="dots-container">
+                    @for (dot of dotsArray(); track $index) {
+                    <button class="dot" [class.active]="$index === currentIndex()" (click)="goToSlide($index)"
+                        [attr.aria-label]="'Ir al testimonial ' + ($index + 1)"></button>
+                    }
+                </div>
+
+                <button class="nav-button next" (click)="nextSlide()" [disabled]="currentIndex() >= maxIndex()"
+                    [attr.aria-label]="'Siguientes testimonios'">
+                    →
+                </button>
+            </div>
+            }
+        </div>
+        }
+        } @loading {
+        <div class="section-skeleton">
+            <div class="skeleton-header"></div>
+            <div class="skeleton-carousel">
+                @for (item of [1,2,3]; track item) {
+                <div class="skeleton-card"></div>
+                }
+            </div>
+        </div>
+        } @error {
+        <div class="section-error">
+            <h3>Error al cargar sección</h3>
+            <p>Por favor, recarga la página</p>
+        </div>
+        }
+    </div>
+</section>

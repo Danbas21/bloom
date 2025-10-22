@@ -1,0 +1,192 @@
+<div class="dashboard-page">
+
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div>
+                <h1>Hola, {{ userName() }}! 👋</h1>
+                <p>Bienvenida a tu área personal de Bloom</p>
+            </div>
+            <bloom-button variant="outline" (clicked)="handleLogout()">
+                Cerrar Sesión
+            </bloom-button>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-info">
+                    <span class="stat-label">Total Pagado</span>
+                    <span class="stat-value">${{ totalPaid() | number:'1.0-0' }} MXN</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-info">
+                    <span class="stat-label">Saldo Pendiente</span>
+                    <span class="stat-value pending">${{ totalPending() | number:'1.0-0' }} MXN</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-info">
+                    <span class="stat-label">Días hasta el taller</span>
+                    <span class="stat-value">{{ daysUntilWorkshop() }}</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Payments Section -->
+        <div class="section-card">
+            <h2>Mis Pagos</h2>
+
+            @if (isLoadingPayments()) {
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Cargando tus pagos...</p>
+            </div>
+            } @else if (payments().length === 0) {
+            <div class="empty-state">
+                <div class="empty-icon">💳</div>
+                <h3>No tienes pagos registrados</h3>
+                <p>Reserva tu lugar en el próximo taller de Bloom</p>
+                <app-button variant="primary" routerLink="/checkout">
+                    Reservar Ahora
+                </app-button>
+            </div>
+            } @else {
+            <div class="payments-list">
+                @for (payment of payments(); track payment.id) {
+                <div class="payment-card">
+
+                    <div class="payment-header">
+                        <div>
+                            <h3>Taller Bloom - Octubre 2025</h3>
+                            <p class="payment-date">
+                                {{ payment.createdAt | date:'dd MMM yyyy, HH:mm' }}
+                            </p>
+                        </div>
+                        <span class="payment-status" [class.completed]="payment.paymentStatus === 'completed'"
+                            [class.partial]="payment.paymentStatus === 'partial'"
+                            [class.pending]="payment.paymentStatus === 'pending'">
+                            {{ getStatusLabel(payment.paymentStatus) }}
+                        </span>
+                    </div>
+
+                    <div class="payment-details">
+
+                        <div class="detail-row">
+                            <span>Código de confirmación</span>
+                            <span class="code">{{ payment.confirmationCode }}</span>
+                        </div>
+
+                        <div class="detail-row">
+                            <span>Total del curso</span>
+                            <span>${{ payment.amountTotal | number:'1.0-0' }} MXN</span>
+                        </div>
+
+                        <div class="detail-row highlight">
+                            <span>Monto pagado</span>
+                            <span class="paid">${{ payment.amountPaid | number:'1.0-0' }} MXN</span>
+                        </div>
+
+                        @if (payment.amountPending > 0) {
+                        <div class="detail-row">
+                            <span>Saldo pendiente</span>
+                            <span class="pending-amount">${{ payment.amountPending | number:'1.0-0' }} MXN</span>
+                        </div>
+                        }
+
+                        @if (payment.discountCoupon) {
+                        <div class="detail-row discount">
+                            <span>Cupón aplicado ({{ payment.discountPercent }}%)</span>
+                            <span>{{ payment.discountCoupon }}</span>
+                        </div>
+                        }
+
+                        @if (payment.installments > 1) {
+                        <div class="msi-badge">
+                            {{ payment.installments }} meses sin intereses
+                        </div>
+                        }
+
+                    </div>
+
+                    @if (payment.amountPending > 0) {
+                    <div class="payment-actions">
+                        <bloom-button variant="primary" size="sm" (clicked)="handlePayRemaining(payment)">
+                            Pagar Saldo Restante (${{ payment.amountPending | number:'1.0-0' }} MXN)
+                        </bloom-button>
+                        <p class="payment-note">
+                            También puedes pagar en efectivo el día del taller
+                        </p>
+                    </div>
+                    }
+
+                </div>
+                }
+            </div>
+            }
+
+        </div>
+
+        <!-- Workshop Info -->
+        <div class="section-card workshop-info">
+            <h2>Información del Taller</h2>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-icon">📅</span>
+                    <div>
+                        <h4>Fechas</h4>
+                        <p>18-19 Octubre 2025</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-icon">⏰</span>
+                    <div>
+                        <h4>Horario</h4>
+                        <p>9:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+
+                <!-- <div class="info-item">
+                    <span class="info-icon">📍</span>
+                    <div>
+                        <h4>Ubicación</h4>
+                        <p>Se enviará por email confirmado</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-icon">👥</span>
+                    <div>
+                        <h4>Cupo</h4>
+                        <p>Limitado - ¡Ya tienes tu lugar!</p>
+                    </div>
+                </div> -->
+            </div>
+
+            <div class="workshop-checklist">
+                <h4>Qué llevar al taller:</h4>
+                <ul>
+                    <li>Ropa cómoda para movimiento</li>
+                    <li>Tapete de yoga (opcional)</li>
+                    <li>Botella de agua</li>
+                    <li>Libreta y pluma</li>
+                    <li>Mente abierta y ganas de transformarte ✨</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
